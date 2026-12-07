@@ -35,7 +35,7 @@ export default function Home() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <div className="brand-lockup"><span className="brand-mark">R</span><span className="brand-label">SERVICE DESK <span className="slash">/</span> {active.toUpperCase()}</span></div>
+        <div className="brand-lockup"><span className="brand-mark">R</span><span className="brand-label">REIGNSOUND SUPPORT <span className="slash">/</span> {active.toUpperCase()}</span></div>
         <span className="environment-label">REIGNSOUND.ORG <span className="dot" /> PRIVATE PREVIEW</span>
       </header>
       <div className="app-body">
