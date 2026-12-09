@@ -99,5 +99,6 @@ document.getElementById("addBuilding").onclick=()=>alert("Draft placement is ena
 let pointer=null;stage.addEventListener("pointerdown",e=>{if(e.target.closest(".building")||developer)return;pointer={x:e.clientX,y:e.clientY,ox:offset.x,oy:offset.y};stage.setPointerCapture(e.pointerId)});stage.addEventListener("pointermove",e=>{if(pointer){offset.x=pointer.ox+e.clientX-pointer.x;offset.y=pointer.oy+e.clientY-pointer.y;applyTransform()}});stage.addEventListener("pointerup",()=>pointer=null);stage.addEventListener("pointercancel",()=>pointer=null);
 renderDirectory();select("hq");setView("city");
 </script>
+<script src="building-system.js"></script>
 </body>
 </html>
