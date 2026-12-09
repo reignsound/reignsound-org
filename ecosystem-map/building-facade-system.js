@@ -13,7 +13,14 @@ const shapes={concrete:"#3b3b3b",glass:"#242a2c",metal:"#333638",stone:"#45413c"
 function decorate(g){
  const top=$("#be-top"),block=$("#be-block"),front=block.querySelector(".be-front");if(!top||!block||!front)return;
  block.style.setProperty("--facade",shapes[g.facade]||shapes.concrete);block.style.setProperty("--floors",g.facadeFloors||g.floors||4);
- undefined
+ const side=block.querySelector(".be-side");
+ front.classList.toggle("no-entrance",g.entrance==="none");
+ front.style.setProperty("--door-left",g.entrance==="left"?"12%":g.entrance==="right"?"78%":"45%");
+ const windowBg=g.windows==="none"?"none":g.windows==="sparse"?"repeating-linear-gradient(90deg,transparent 0,transparent 26px,#aaa4 27px,#aaa4 30px,transparent 31px)":"repeating-linear-gradient(90deg,transparent 0,transparent 13px,#a0a0a044 14px,#a0a0a044 17px,transparent 18px)";
+ front.style.backgroundImage=windowBg+",repeating-linear-gradient(to bottom,transparent 0,transparent calc(100% / var(--floors,4) - 1px),#777 calc(100% / var(--floors,4)),transparent calc(100% / var(--floors,4) + 1px))";
+ if(side)side.style.opacity=g.windows==="none"?"0":g.windows==="sparse"?".35":"1";
+ let logo=front.querySelector(".be-logo");
+ if(g.logoUrl){if(!logo){logo=document.createElement("img");logo.className="be-logo";front.append(logo)}logo.src=g.logoUrl;logo.alt="Building logo"}else logo?.remove();
 }
 const oldOpen=window.openReignsoundBuildingEditor;
 window.openReignsoundBuildingEditor=function(id){active=id;oldOpen(id);const g=api.records.get(id);if(!g)return;g.facade=g.facade||"concrete";g.windows=g.windows||"regular";g.entrance=g.entrance||"center";g.facadeFloors=g.facadeFloors||g.floors||4;g.logoUrl=g.logoUrl||"";
