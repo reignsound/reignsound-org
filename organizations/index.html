@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Organizations | Reignsound</title>
+  <meta name="description" content="Organizations Registry application preview for the Reignsound Ecosystem.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./organizations.css">
+  <script src="./organizations.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Application navigation">
+      <a class="rail-brand" href="/" aria-label="Reignsound home">R</a>
+      <div class="rail-divider"></div>
+      <a class="rail-link active" href="./" aria-label="Organizations" aria-current="page"><span class="rail-icon">▦</span></a>
+      <a class="rail-link" href="/standards/" aria-label="Standards"><span class="rail-icon">≡</span></a>
+      <a class="rail-link" href="/" aria-label="Reignsound home"><span class="rail-icon">⌂</span></a>
+      <div class="rail-spacer"></div><span class="rail-foot">RS</span>
+    </aside>
+    <main id="main" class="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><a href="/">REIGNSOUND.ORG</a><span>/</span><strong>ORGANIZATIONS</strong></div>
+        <div class="topbar-right"><span class="environment"><i></i> APPLICATION PREVIEW</span><span class="user-mark" aria-label="Reignsound">R</span></div>
+      </header>
+      <section class="page-heading">
+        <div><p class="eyebrow">REIGNSOUND ECOSYSTEM · REGISTRY</p><h1>Organizations</h1><p class="lede">One authoritative directory. Multiple institutional and public views.</p></div>
+        <div class="heading-actions"><button class="button button-secondary" id="exportButton" type="button">Export list <span>↗</span></button><button class="button button-primary" id="addButton" type="button">＋ Add organization</button></div>
+      </section>
+      <section class="notice" aria-label="Preview status"><span class="notice-mark">i</span><div><strong>Registry preview · sample records</strong><p>This interface is not yet connected to the private database. Changes made here are temporary and remain in this browser session only.</p></div><span class="notice-tag">NOT LIVE</span></section>
+      <section class="stat-grid" aria-label="Directory summary">
+        <article class="stat-card"><span class="stat-label">TOTAL ORGANIZATIONS</span><strong id="totalCount">04</strong><span class="stat-foot">In this preview dataset</span></article>
+        <article class="stat-card"><span class="stat-label">INTERNAL</span><strong id="internalCount">01</strong><span class="stat-foot">Reignsound-controlled</span></article>
+        <article class="stat-card"><span class="stat-label">EXTERNAL</span><strong id="externalCount">03</strong><span class="stat-foot">Platforms and providers</span></article>
+        <article class="stat-card"><span class="stat-label">APPROVED BRAND ASSETS</span><strong id="assetCount">00</strong><span class="stat-foot">Eligible for logo placements</span></article>
+      </section>
+      <section class="directory-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CANONICAL DIRECTORY</p><h2>Organization records</h2></div><span class="record-count" id="recordCount">4 records</span></div>
+        <div class="toolbar">
+          <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search organizations, names, or RSIDs" autocomplete="off"><kbd>/</kbd></label>
+          <label class="filter-label"><span>CLASSIFICATION</span><select id="classificationFilter"><option value="all">All classifications</option><option value="internal_enterprise">Internal enterprise</option><option value="registered_agent">Registered agent</option><option value="platform">Platform</option><option value="distributor">Distributor</option><option value="service_provider">Service provider</option><option value="partner">Partner</option></select></label>
+          <label class="filter-label"><span>RECORD STATUS</span><select id="statusFilter"><option value="all">All statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="inactive">Inactive</option></select></label>
+          <label class="filter-label"><span>SORT</span><select id="sortFilter"><option value="name">Alphabetical</option><option value="preferred">Preferred first</option><option value="recent">Recently added</option></select></label>
+        </div>
+        <div class="view-tabs" role="group" aria-label="Directory views">
+          <button class="view-tab active" data-view="all" type="button" aria-pressed="true">All organizations <span>04</span></button>
+          <button class="view-tab" data-view="internal" type="button" aria-pressed="false">Reignsound organizations</button>
+          <button class="view-tab" data-view="external" type="button" aria-pressed="false">External organizations</button>
+          <button class="view-tab" data-view="partners" type="button" aria-pressed="false">Partners</button>
+          <button class="view-tab" data-view="platforms" type="button" aria-pressed="false">Platforms</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">ORGANIZATION</th><th scope="col">CLASSIFICATION</th><th scope="col">RELATIONSHIP</th><th scope="col">STATUS</th><th scope="col">PREFERRED</th><th scope="col"><span class="sr-only">Open record</span></th></tr></thead><tbody id="organizationRows"></tbody></table>
+          <div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>No matching organizations</strong><p>Try another search term or remove a filter.</p><button id="clearFilters" class="text-button" type="button">Clear filters</button></div>
+        </div>
+        <div class="panel-footer"><span>Showing <strong id="showingCount">4</strong> of <strong>4</strong> registry records</span><span>RSID · REIGNSOUND OBJECT IDENTIFIER</span></div>
+      </section>
+      <section class="placement-panel">
+        <div class="placement-copy"><p class="eyebrow">PUBLICATION CONTROL</p><h2>Directory placements</h2><p>Choose which verified organizations appear on each Reignsound surface. Preference is scoped to the publication, not the organization itself.</p></div>
+        <div class="placement-controls">
+          <label><span>PUBLICATION</span><select id="publicationSelect"><option value="daily">Reignsound Daily</option><option value="reignsound_org">Reignsound.org</option><option value="reignsound_com">Reignsound.com</option></select></label>
+          <label><span>SECTION</span><select id="sectionSelect"><option value="partners">Partners</option><option value="brands_we_work_with">Brands we work with</option><option value="organizations">Organizations</option></select></label>
+          <label><span>LOGO LIMIT</span><select id="limitSelect"><option>12</option><option selected>20</option><option>50</option></select></label>
+          <div class="placement-summary"><strong id="placementCount">0</strong><span>eligible placements in preview</span></div>
+        </div>
+        <div class="placement-empty"><span class="placement-empty-icon">▧</span><div><strong>No public placements configured</strong><p>Organizations must be verified, explicitly published, and have an approved logo or icon before appearing in the logo wall.</p></div><span class="draft-pill">NOT PUBLISHED</span></div>
+      </section>
+      <footer class="app-footer"><span>REIGNSOUND™ · ORGANIZATIONS</span><span>INSTITUTIONAL DIRECTORY · PREVIEW</span><a href="/standards/">Standards &amp; governance ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="recordDialog" class="record-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close record details">×</button></form><div id="recordDetails"></div></dialog>
+  <dialog id="addDialog" class="record-dialog add-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><p class="eyebrow">REGISTRY WORKFLOW</p><h2>Add organization</h2><p class="dialog-intro">This preview demonstrates the intake fields. New records are not written to the database yet.</p><form id="addForm" class="add-form"><label>Organization name<input name="name" required maxlength="120" placeholder="Organization name"></label><label>Website<input name="website" type="url" placeholder="https://example.com"></label><label>Classification<select name="classification"><option value="service_provider">Service provider</option><option value="platform">Platform</option><option value="distributor">Distributor</option><option value="partner">Partner</option><option value="vendor">Vendor</option></select></label><button class="button button-primary" type="submit">Add to local preview</button><p class="form-note" id="formNote" role="status"></p></form></dialog>
+</body>
+</html>
